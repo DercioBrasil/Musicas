@@ -1,0 +1,15 @@
+
+{
+  "name": "base-conhecimento-musicas",
+  "version": "1.0.0",
+  "description": "Base de conhecimento sobre músicas em JSON",
+  "main": "generate.js",
+  "scripts": {
+    "build": "node generate.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT"
+}
+
+

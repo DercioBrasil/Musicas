@@ -1,0 +1,16 @@
+[
+  {
+  "id": 1,
+  "titulo": "Billie Jean",
+  "artista": "Michael Jackson",
+  "album": "Thriller",
+  "ano": 1982,
+  "genero": "Pop",
+  "duracao_segundos": 294,
+  "pais": "EUA",
+  "idioma": "Inglês",
+  "link": "https://open.spotify.com/track/5ChkMS8OtdzJeqyybCc9R5",
+  "tags": ["clássico", "anos 80", "dançante"]
+}
+
+]

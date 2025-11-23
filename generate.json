@@ -1,0 +1,311 @@
+
+const fs = require("fs");
+
+const musicas = [
+  {
+    id: 1,
+    titulo: "Billie Jean",
+    artista: "Michael Jackson",
+    album: "Thriller",
+    ano: 1982,
+    genero: "Pop",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/5ChkMS8OtdzJeqyybCc9R5",
+    tags: ["clássico", "anos 80", "dançante"]
+  },
+  {
+    id: 2,
+    titulo: "Bohemian Rhapsody",
+    artista: "Queen",
+    album: "A Night at the Opera",
+    ano: 1975,
+    genero: "Rock",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/7tFiyTwD0nx5a1eklYtX2J",
+    tags: ["épica", "rock clássico"]
+  },
+  {
+    id: 3,
+    titulo: "Shape of You",
+    artista: "Ed Sheeran",
+    album: "÷ (Divide)",
+    ano: 2017,
+    genero: "Pop",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3",
+    tags: ["hit", "dançante"]
+  },
+  {
+    id: 4,
+    titulo: "Smells Like Teen Spirit",
+    artista: "Nirvana",
+    album: "Nevermind",
+    ano: 1991,
+    genero: "Grunge",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/5ghIJDpPoe3CfHMGu71E6T",
+    tags: ["grunge", "anos 90"]
+  },
+  {
+    id: 5,
+    titulo: "Hotel California",
+    artista: "Eagles",
+    album: "Hotel California",
+    ano: 1976,
+    genero: "Rock",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/40riOy7x9W7GXjyGp4pjAv",
+    tags: ["rock", "solo de guitarra"]
+  },
+  {
+    id: 6,
+    titulo: "Imagine",
+    artista: "John Lennon",
+    album: "Imagine",
+    ano: 1971,
+    genero: "Rock",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/7pKfPomDEeI4TPT6EOYjn9",
+    tags: ["paz", "clássico"]
+  },
+  {
+    id: 7,
+    titulo: "Rolling in the Deep",
+    artista: "Adele",
+    album: "21",
+    ano: 2010,
+    genero: "Soul",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/1c8gk2PeTE04A1pIDH9YMk",
+    tags: ["voz poderosa", "moderna"]
+  },
+  {
+    id: 8,
+    titulo: "Thriller",
+    artista: "Michael Jackson",
+    album: "Thriller",
+    ano: 1982,
+    genero: "Pop",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/2LlQb7Uoj1kKyGhlkBf9aC",
+    tags: ["clássico", "Halloween"]
+  },
+  {
+    id: 9,
+    titulo: "Hey Jude",
+    artista: "The Beatles",
+    album: "Hey Jude",
+    ano: 1968,
+    genero: "Rock",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/7DD7eSuYSC5xk2ArU62esN",
+    tags: ["beatles", "balada"]
+  },
+  {
+    id: 10,
+    titulo: "Bad Guy",
+    artista: "Billie Eilish",
+    album: "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+    ano: 2019,
+    genero: "Pop",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/2Fxmhks0bxGSBdJ92vM42m",
+    tags: ["moderna", "alternativa"]
+  },
+  {
+    id: 11,
+    titulo: "Lose Yourself",
+    artista: "Eminem",
+    album: "8 Mile",
+    ano: 2002,
+    genero: "Hip Hop",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/1uAlpHny7I9k4s1hX5I8H1",
+    tags: ["rap", "motivacional"]
+  },
+  {
+    id: 12,
+    titulo: "HUMBLE.",
+    artista: "Kendrick Lamar",
+    album: "DAMN.",
+    ano: 2017,
+    genero: "Hip Hop",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/7KXjTSCq5nL1LoYtL7XAwS",
+    tags: ["rap", "moderna"]
+  },
+  {
+    id: 13,
+    titulo: "Blinding Lights",
+    artista: "The Weeknd",
+    album: "After Hours",
+    ano: 2019,
+    genero: "Synthpop",
+    pais: "Canadá",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b",
+    tags: ["anos 80 vibe", "pop"]
+  },
+  {
+    id: 14,
+    titulo: "Thinking Out Loud",
+    artista: "Ed Sheeran",
+    album: "x",
+    ano: 2014,
+    genero: "Pop",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/34gCuhDGsG4bRPIf9bb02f",
+    tags: ["romântica", "lenta"]
+  },
+  {
+    id: 15,
+    titulo: "Hallelujah",
+    artista: "Leonard Cohen",
+    album: "Various Positions",
+    ano: 1984,
+    genero: "Folk",
+    pais: "Canadá",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/5YqltLsjdqFbbR2PDHRDYB",
+    tags: ["balada", "clássico"]
+  },
+  {
+    id: 16,
+    titulo: "Wonderwall",
+    artista: "Oasis",
+    album: "(What's the Story) Morning Glory?",
+    ano: 1995,
+    genero: "Britpop",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/2LgG4PjvQqSvv6Oe7LJ7Xx",
+    tags: ["anos 90", "indie"]
+  },
+  {
+    id: 17,
+    titulo: "Someone Like You",
+    artista: "Adele",
+    album: "21",
+    ano: 2011,
+    genero: "Pop",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/4kflIGfjdZJW4ot2ioixTB",
+    tags: ["balada", "triste"]
+  },
+  {
+    id: 18,
+    titulo: "Viva La Vida",
+    artista: "Coldplay",
+    album: "Viva La Vida or Death and All His Friends",
+    ano: 2008,
+    genero: "Alternative Rock",
+    pais: "Reino Unido",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b",
+    tags: ["alternativa", "épica"]
+  },
+  {
+    id: 19,
+    titulo: "All of Me",
+    artista: "John Legend",
+    album: "Love in the Future",
+    ano: 2013,
+    genero: "R&B",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/3U4isOIWM3VvDubwSI3y7a",
+    tags: ["romântica", "piano"]
+  },
+  {
+    id: 20,
+    titulo: "Uptown Funk",
+    artista: "Mark Ronson ft. Bruno Mars",
+    album: "Uptown Special",
+    ano: 2014,
+    genero: "Funk",
+    pais: "Reino Unido/EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/32OlwWuMpZ6b0aN2RZOeMS",
+    tags: ["funk", "dançante"]
+  },
+  {
+    id: 21,
+    titulo: "Thinking of a Place",
+    artista: "The War on Drugs",
+    album: "A Deeper Understanding",
+    ano: 2017,
+    genero: "Indie Rock",
+    pais: "EUA",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/0hKRSZhUGEhKU6aNSPBACZ",
+    tags: ["indie", "longa"]
+  },
+  {
+    id: 22,
+    titulo: "Clair de Lune",
+    artista: "Claude Debussy",
+    album: "Suite bergamasque",
+    ano: 1905,
+    genero: "Clássica",
+    pais: "França",
+    idioma: "Instrumental",
+    link: "https://open.spotify.com/track/0aawFRNJzF9uQZsYyZ2y4N",
+    tags: ["piano", "clássica"]
+  },
+  {
+    id: 23,
+    titulo: "Take Five",
+    artista: "The Dave Brubeck Quartet",
+    album: "Time Out",
+    ano: 1959,
+    genero: "Jazz",
+    pais: "EUA",
+    idioma: "Instrumental",
+    link: "https://open.spotify.com/track/1YQWosTIljIvxAgHWTp7KP",
+    tags: ["jazz", "5/4"]
+  },
+  {
+    id: 24,
+    titulo: "No Woman, No Cry",
+    artista: "Bob Marley & The Wailers",
+    album: "Natty Dread",
+    ano: 1974,
+    genero: "Reggae",
+    pais: "Jamaica",
+    idioma: "Inglês",
+    link: "https://open.spotify.com/track/7tZpX55bZ0yVZpe7dhd0dV",
+    tags: ["reggae", "clássico"]
+  },
+  {
+    id: 25,
+    titulo: "Garota de Ipanema",
+    artista: "Tom Jobim & Vinicius de Moraes",
+    album: "Getz/Gilberto",
+    ano: 1964,
+    genero: "Bossa Nova",
+    pais: "Brasil",
+    idioma: "Português",
+    link: "https://open.spotify.com/track/1fA8LqkC2QWsYVhAQ47t8D",
+    tags: ["bossa nova", "brasil"]
+  }
+];
+
+fs.writeFileSync("musicas.json", JSON.stringify(musicas, null, 2), "utf-8");
+console.log("Base de conhecimento gerada em musicas.json (25 músicas).");
+
+
+
